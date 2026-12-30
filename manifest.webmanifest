@@ -1,0 +1,14 @@
+{
+  "name": "UAE Maternity, Parental & Sick Leave Pay Calculator (2026)",
+  "short_name": "UAE Leave Pay",
+  "description": "UAE private-sector (MOHRE) 2026 Maternity (Art. 30: 45d full + 15d half), Parental (Art. 32(1)(b): 5 working days), and Sick Leave (Art. 31: 15d full + 30d half + 45d unpaid) calculator in exact AED fils — 100% offline.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3ec",
+  "theme_color": "#f6f3ec",
+  "icons": [
+    { "src": "./icons/app-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/app-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

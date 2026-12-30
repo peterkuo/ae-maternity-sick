@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en-AE" dir="ltr" data-region="AE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f6f3ec">
+  <meta name="description" content="UAE Private-Sector (MOHRE) 2026 Maternity Leave (Art. 30: 45d full + 15d half, +30d/+30d sick newborn, +45d unpaid illness), Parental Leave (Art. 32(1)(b): 5 working days), and Sick Leave (Art. 31: 15d/30d/45d) calculator in exact AED fils — 100% offline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="UAE Maternity, Parental &amp; Sick Leave Pay Calculator (2026)">
+  <meta property="og:description" content="Exact BigInt AED fils calculator for UAE Federal Decree-Law No. 33 of 2021 (MOHRE): Full Wage ÷ 30, 60d Maternity + extensions, 5d Parental Leave, 90d tiered Sick Leave, 0% UAE PIT, English &amp; Arabic offline.">
+  <title>UAE Maternity, Parental &amp; Sick Leave Pay</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="AE">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></svg>
+          <strong id="appTitle" data-text="appTitle">UAE Maternity, Parental &amp; Sick Leave Pay</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">AE · MOHRE 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="langToggleBtn" type="button" class="icon-btn lang-btn" data-text="langToggleLabel">العربية</button>
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Undo" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Redo" disabled>↷</button>
+        <button id="share" type="button" class="icon-btn" aria-label="Share app link">↗</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Help &amp; settings" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">UAE Private-Sector Labour Law (Federal Decree-Law No. 33 of 2021 &amp; Cabinet Resolution No. 1 of 2022). Verify any 2027 updates on uaelegislation.gov.ae and mohre.gov.ae.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span id="storageBannerMsg" data-text="storageRecoveryMsg">Saved settings used a newer or unreadable format. Running on safe defaults.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Reset saved data</button>
+      <button id="dismissStorageBtn" type="button" class="btn-ghost" data-text="storageDismissBtn" hidden>Dismiss</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unexpected error. Reset inputs or reload the page.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Reset</button>
+    </div>
+
+    <nav class="mobile-tabs" aria-label="Sections">
+      <button type="button" class="tab-btn is-active" data-tab="result" data-text="tabResult">Result</button>
+      <button type="button" class="tab-btn" data-tab="input" data-text="tabInput">Inputs</button>
+      <button type="button" class="tab-btn" data-tab="detail" data-text="tabDetail">Details</button>
+    </nav>
+
+    <div class="workbench-grid" data-active-tab="result">
+      <section class="card hero-card" data-panel="result" aria-live="polite">
+        <div class="hero-head">
+          <span id="heroLabelOut" class="label" data-text="heroLabelMaternity">Statutory Maternity &amp; Parental Pay (0% UAE PIT — before lawful deductions)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Eligible · MOHRE</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroTotalOut" dir="ltr">AED 26,250.00</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">60 calendar days (45d @ 100% + 15d @ 50%) · 0% UAE PIT</span>
+        </div>
+
+        <div class="compare-bars" aria-hidden="true">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barFullLabel">100% Full Wage</span>
+            <div class="bar-track"><span id="barFullFill" class="bar-fill is-winner"></span></div>
+            <strong id="barFullVal" class="bar-val num accent-text" dir="ltr">AED 22,500.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barHalfLabel">50% Half Wage</span>
+            <div class="bar-track"><span id="barHalfFill" class="bar-fill is-gold"></span></div>
+            <strong id="barHalfVal" class="bar-val num" dir="ltr">AED 3,750.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barExtLabel">Newborn / Parental</span>
+            <div class="bar-track"><span id="barExtFill" class="bar-fill is-info"></span></div>
+            <strong id="barExtVal" class="bar-val num" dir="ltr">AED 0.00</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barTotalLabel">Statutory Total</span>
+            <div class="bar-track"><span id="barTotalFill" class="bar-fill is-net"></span></div>
+            <strong id="barTotalVal" class="bar-val num" dir="ltr">AED 26,250.00</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiMonthlyFullLabel">Monthly Full Wage (Art. 1)</span>
+            <strong id="monthlyFullOut" class="num accent-text" dir="ltr">AED 15,000.00</strong>
+            <small id="monthlyFullSub" class="cell-sub num" dir="ltr">Basic AED 9,000.00 + Allowances AED 6,000.00</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDailyRateLabel">Daily Rate (Full Wage ÷ 30)</span>
+            <strong id="dailyRateOut" class="num accent-text" dir="ltr">AED 500.00</strong>
+            <small id="dailyRateSub" class="cell-sub num" dir="ltr">Half-pay rate: AED 250.00/day (Art. 67)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiPaidDaysLabel">Paid Leave Breakdown</span>
+            <strong id="paidDaysOut" class="num" dir="ltr">45d full · 15d half</strong>
+            <small id="paidDaysSub" class="cell-sub num" dir="ltr">No minimum service required (Art. 30)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiUnpaidTaxLabel">Unpaid Days &amp; UAE PIT</span>
+            <strong id="unpaidTaxOut" class="num" dir="ltr">0 unpaid · 0% PIT</strong>
+            <small id="unpaidTaxSub" class="cell-sub num" dir="ltr">Before contractual / GPSSA deductions</small>
+          </div>
+        </div>
+
+        <div class="compare-box" data-panel="detail">
+          <div class="compare-head">
+            <strong data-text="compareTitle">Statutory Rules &amp; Legal Breakdown</strong>
+            <span class="trace-tag"><span data-text="traceLabel">Active Rule</span>: <code id="traceRuleVal" dir="ltr">—</code></span>
+          </div>
+          <table class="detail-table">
+            <tbody>
+              <tr>
+                <td data-text="rowWageBasis">Wage Basis &amp; Divisor (Art. 1, Art. 67)</td>
+                <td id="wageBasisOut" class="num" dir="ltr">Full Wage AED 15,000.00 ÷ 30 = AED 500.00/day</td>
+              </tr>
+              <tr>
+                <td data-text="rowLeaveDetail">Tiered Leave Breakdown</td>
+                <td id="leaveDetailOut" class="num" dir="ltr">45d @ 100% (AED 22,500.00) + 15d @ 50% (AED 3,750.00)</td>
+              </tr>
+              <tr>
+                <td data-text="rowProtection">Job Protection &amp; Preconditions</td>
+                <td id="protectionOut" class="num" dir="ltr">Art. 30(8) termination ban · Art. 30(9) 1h nursing/6m</td>
+              </tr>
+              <tr>
+                <td data-text="rowTaxScope">UAE PIT &amp; Jurisdiction Scope</td>
+                <td id="taxScopeOut" class="num" dir="ltr">0% UAE PIT · MOHRE Mainland (excl. DIFC/ADGM/GPSSA)</td>
+              </tr>
+            </tbody>
+          </table>
+          <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+          <p id="policyNotice" class="policy-notice" role="status" hidden></p>
+        </div>
+
+        <div class="action-bar">
+          <button id="copySummaryBtn" type="button" class="btn-primary" data-text="copySummary">Copy Summary</button>
+          <button id="exportCsvBtn" type="button" class="btn-secondary" data-text="exportCsv">Export CSV</button>
+          <button id="printBtn" type="button" class="btn-secondary" data-text="printBtn">Print A4</button>
+          <button id="shareBtn" type="button" class="btn-secondary" data-text="shareBtn">Share</button>
+          <button id="shareIncludeScenarioBtn" type="button" class="chip-toggle" aria-pressed="false" data-text="shareIncludeLabel">Include scenario</button>
+        </div>
+      </section>
+
+      <section class="card input-card" data-panel="input">
+        <div class="section-head">
+          <strong data-text="inputsTitle">Full Wage &amp; Statutory Leave Inputs</strong>
+          <button id="resetBtn" type="button" class="btn-link" data-text="reset">Reset</button>
+        </div>
+
+        <div class="preset-row" role="group" aria-label="Quick Scenarios">
+          <button id="presetMaternity60Btn" type="button" class="chip-btn is-active" data-text="presetMaternity60">60d Maternity (45+15)</button>
+          <button id="presetNewborn120Btn" type="button" class="chip-btn" data-text="presetNewborn120">120d Sick Newborn</button>
+          <button id="presetParental5Btn" type="button" class="chip-btn" data-text="presetParental5">5d Parental Leave</button>
+          <button id="presetSick60Btn" type="button" class="chip-btn" data-text="presetSick60">60d Sick Leave</button>
+        </div>
+
+        <div class="form-grid">
+          <label class="field span-2">
+            <span data-text="leaveModeLabel">Leave Type (MOHRE Private Sector)</span>
+            <select id="leaveModeIn">
+              <option value="maternity" selected data-text="leaveModeMaternity">Maternity Leave (Art. 30 · 60d + Extensions)</option>
+              <option value="parental" data-text="leaveModeParental">Parental Leave (Art. 32(1)(b) · 5 Working Days)</option>
+              <option value="sick" data-text="leaveModeSick">Sick Leave (Art. 31 · up to 90d/year)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span data-text="basicWageLabel">Monthly Basic Wage (AED)</span>
+            <input id="basicWageIn" type="text" inputmode="decimal" autocomplete="off" value="9000.00" dir="ltr">
+          </label>
+
+          <label class="field">
+            <span data-text="allowancesLabel">Monthly Contractual Allowances (AED)</span>
+            <input id="allowancesIn" type="text" inputmode="decimal" autocomplete="off" value="6000.00" dir="ltr">
+          </label>
+        </div>
+
+        <div id="maternityGroup" class="mode-group">
+          <div class="form-grid">
+            <label class="field">
+              <span data-text="pregnancyMonthsLabel">Pregnancy Duration at Delivery (Months, ≥6 for Art. 30)</span>
+              <input id="pregnancyMonthsIn" type="text" inputmode="numeric" autocomplete="off" value="9" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="maternityDaysLabel">Standard Maternity Days (0–60: 45d 100% + 15d 50%)</span>
+              <input id="maternityDaysIn" type="text" inputmode="numeric" autocomplete="off" value="60" dir="ltr">
+            </label>
+          </div>
+
+          <details id="extDetails" class="sub-panel">
+            <summary data-text="extSectionTitle">Maternity Extensions (Art. 30(2) Illness &amp; Art. 30(4) Sick/Disabled Newborn)</summary>
+            <div class="form-grid sub-grid">
+              <label class="field span-2">
+                <span data-text="postpartumDaysLabel">Postpartum / Pregnancy Illness Unpaid Days — Mother or Child, Medical Cert. (0–45, Art. 30(2))</span>
+                <input id="postpartumDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+              </label>
+              <label class="field span-2">
+                <span data-text="newbornFlagLabel">Sick / Disabled Newborn Requiring Constant Companion (Art. 30(4))</span>
+                <select id="newbornFlagIn">
+                  <option value="no" selected data-text="optNo">No</option>
+                  <option value="yes" data-text="optYes">Yes (medical report)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span data-text="sickChildPaidLabel">Newborn Additional Paid Days (0–30 @ 100%)</span>
+                <input id="sickChildPaidIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+              </label>
+              <label class="field">
+                <span data-text="sickChildUnpaidLabel">Newborn Additional Unpaid Days (0–30 @ 0%)</span>
+                <input id="sickChildUnpaidIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+              </label>
+            </div>
+          </details>
+        </div>
+
+        <div id="parentalGroup" class="mode-group">
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="parentalDaysLabel">Parental Leave Working Days (0–5 within 6m of birth)</span>
+              <input id="parentalDaysIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </div>
+
+        <div id="sickGroup" class="mode-group" hidden>
+          <div class="form-grid">
+            <label class="field span-2">
+              <span data-text="probationLabel">Probation Status (Art. 31(2))</span>
+              <select id="probationIn">
+                <option value="completed" selected data-text="probCompleted">Completed probation (eligible for paid sick leave)</option>
+                <option value="in_probation" data-text="probInProbation">In probation (0 paid sick days; unpaid with approval)</option>
+              </select>
+            </label>
+            <label class="field span-2">
+              <span data-text="misconductLabel">Misconduct / Safety-Rule Exclusion (Art. 31(4), CR 1/2022 Art. 20)</span>
+              <select id="misconductIn">
+                <option value="none" selected data-text="miscNone">None (standard non-work-related illness)</option>
+                <option value="misconduct_or_safety" data-text="miscExcluded">Misconduct (official report) or safety-rule violation (0 paid)</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-text="priorSickLabel">Prior Sick Days Used in Applicable Year (0–90)</span>
+              <input id="priorSickIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+            <label class="field">
+              <span data-text="reqSickLabel">Sick Days in This Spell (Prior + New ≤ 90)</span>
+              <input id="reqSickIn" type="text" inputmode="numeric" autocomplete="off" value="0" dir="ltr">
+            </label>
+          </div>
+        </div>
+
+        <p class="legal-note" data-text="legalNote">Mainland UAE &amp; MOHRE-regulated private sector only (Federal Decree-Law No. 33 of 2021). Statutory leave uses Full Wage (Basic + allowances) ÷ 30 (Art. 1, Art. 67), not Basic-only. 0% UAE personal income tax — shown before any contractual or lawful deductions (GPSSA/ADPF Emirati &amp; GCC pensions, DIFC, ADGM, public sector, domestic workers, and police/military are out of scope).</p>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" class="toast-undo" hidden data-text="undoBtn">Undo</button>
+  </div>
+
+  <dialog id="helpDialog" class="help-dialog">
+    <div class="dialog-head">
+      <strong data-text="helpTitle">Help, Official Sources &amp; Privacy</strong>
+      <button id="closeHelpBtn" type="button" class="icon-btn" aria-label="Close">×</button>
+    </div>
+    <div class="dialog-body">
+      <section>
+        <h3 data-text="sourcesHeading">Official UAE Primary Sources</h3>
+        <p data-text="sourcesBody">Federal Decree-Law No. (33) of 2021 (Arts. 1, 3, 30, 31, 32, 35, 46, 67), Cabinet Resolution No. (1) of 2022 (Art. 20(1)(a)-(b), Art. 21(4)-(5)), Federal Decree-Law No. (47) of 2021 (Art. 7), MOHRE private-sector guidance, and u.ae.</p>
+      </section>
+      <section>
+        <h3 data-text="assumptionsHeading">Exact Calculation &amp; Scope Boundaries</h3>
+        <p data-text="assumptionsBody">All monetary calculations use exact BigInt integer AED fils with single-step HALF_UP rounding per statutory tier (model convention). Parental leave (5 working days) represents the paid-leave wage equivalent (no deduction from monthly salary), not an extra cash bonus. If the worker works for another employer during maternity leave, the employer may deprive or recover maternity wages (Art. 30(7)).</p>
+      </section>
+      <section class="pref-row">
+        <span data-text="saveLocalLabel">Save inputs on this device (off by default)</span>
+        <div class="pref-btns">
+          <button id="saveLocalBtn" type="button" class="chip-toggle" aria-pressed="false">Off</button>
+          <button id="clearSavedBtn" type="button" class="btn-secondary" data-text="clearSavedBtn">Clear saved data</button>
+        </div>
+      </section>
+      <!-- web:install -->
+      <section class="web-only-box">
+        <h3 data-text="updates">Updates &amp; Offline</h3>
+        <button id="update" type="button" class="btn-secondary" hidden>Update app</button>
+        <p data-text="browserUpdates">This offline app checks for updates only when you open it online. Reload to apply any new version.</p>
+        <p id="updateStatus" class="muted" role="status"></p>
+        <a id="offline" class="btn-secondary" href="./offline.html" download="ae-maternity-sick-offline.html" data-text="offlineLink">Download offline HTML</a>
+        <p data-text="downloadHelp">Single self-contained HTML file that works without internet.</p>
+        <div id="versions" hidden>
+          <p id="versionNotice"></p>
+          <p id="activeVersion"></p>
+          <ul id="pastVersions"></ul>
+          <a id="allVersions" href="./history/">All versions</a>
+        </div>
+      </section>
+      <!-- /web:install -->
+      <section class="dialog-footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener">All TaiOne WebApps</a>
+        <span>·</span>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=ae-maternity-sick" target="_blank" rel="noopener">Feedback</a>
+        <span>·</span>
+        <a href="./LICENSE" dir="ltr">MIT License</a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

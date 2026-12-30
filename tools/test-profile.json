@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "阿拉伯聯合大公國（UAE）私部門（MOHRE 聯邦第 33/2021 號法令與 2022 年第 1 號內閣決議）2026 產假（Art. 30：45 天全薪＋15 天半薪、產後病假 45 天無薪、6 個月死產門檻、病弱／身心障礙新生兒 +30 天全薪＋30 天無薪）、育嬰假（Art. 32(1)(b)：5 個工作日全薪等值）、病假（Art. 31：試用期後 15 天全薪＋30 天半薪＋45 天無薪）與全薪 ÷ 30 計算之桌機雙欄一屏、手機直橫向觸控、英阿雙語 RTL 與 A4 列印",
+      "reason": "一般全裝置法規試算工具，支援桌機鍵鼠、手機觸控、英阿雙語 RTL 與無頭離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "ae-maternity-sick-2026",
+      "name": "選擇假別（產假／育嬰假／病假）、輸入月基本薪與月固定津貼（全薪 ÷ 30）、核對各階薪資給付、0% 個人所得稅揭露、未用額度與英阿雙語切換",
+      "sources": [
+        "devices"
+      ],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 44px，首屏即見法定給付總額、全薪日薪與各階拆解",
+          "fallback": "保留完整數值輸入、快速情境與純文字複製區",
+          "reason": "阿聯酋私部門員工於手機快速試算產假、育嬰假與病假薪資"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 左結果右輸入雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對全薪 ÷ 30、新生兒延伸與病假累計額度並匯出明細"
+        }
+      ]
+    }
+  ]
+}

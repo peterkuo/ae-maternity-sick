@@ -1,0 +1,1353 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "ae-maternity-sick",
+  "cases": [
+    {
+      "id": "ae-mat-01-std-60d-15000",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art1",
+        "AE-FDL33-2021-Art30",
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "Basic 9000 + Allow 6000 = 15000; 45d@100% = 22500 + 15d@50% = 3750 -> 26250.00 AED (2625000 fils)"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60"
+      },
+      "expected": {
+        "maternityEligible": true,
+        "monthlyFullWageFils": "1500000",
+        "maternityFullPayFils": "2250000",
+        "maternityHalfPayFils": "375000",
+        "totalStatutoryPayFils": "2625000",
+        "personalIncomeTaxFils": "0"
+      }
+    },
+    {
+      "id": "ae-mat-02-nondiv-10000-single-step",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30",
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "10000*45/30 = 15000 exact + 10000*15/60 = 2500 exact -> 17500.00 AED (no per-day truncation drift)"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "6000.00",
+        "allowancesAed": "4000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60"
+      },
+      "expected": {
+        "maternityFullPayFils": "1500000",
+        "maternityHalfPayFils": "250000",
+        "totalStatutoryPayFils": "1750000"
+      }
+    },
+    {
+      "id": "ae-mat-03-45d-full-only",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(1)(a)"
+      ],
+      "derivation": [
+        "45 full-pay days at AED 15,000/mo = 22,500.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "45"
+      },
+      "expected": {
+        "maternityFullDays": "45",
+        "maternityHalfDays": "0",
+        "maternityFullPayFils": "2250000",
+        "maternityHalfPayFils": "0",
+        "totalStatutoryPayFils": "2250000"
+      }
+    },
+    {
+      "id": "ae-mat-04-46d-half-tier-entry",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(1)(b)"
+      ],
+      "derivation": [
+        "Day 46 enters 50% half-pay tier: 22,500 + 250 = 22,750.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "46"
+      },
+      "expected": {
+        "maternityFullDays": "45",
+        "maternityHalfDays": "1",
+        "maternityHalfPayFils": "25000",
+        "totalStatutoryPayFils": "2275000"
+      }
+    },
+    {
+      "id": "ae-mat-05-30d-full-month",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(1)(a)",
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "30 full-pay days at AED 12,000/mo = exactly 12,000.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "7200.00",
+        "allowancesAed": "4800.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "30"
+      },
+      "expected": {
+        "maternityFullDays": "30",
+        "maternityHalfDays": "0",
+        "totalStatutoryPayFils": "1200000"
+      }
+    },
+    {
+      "id": "ae-mat-06-1d-rounding-down",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "10,000.00 * 1 / 30 = 333.3333... -> 333.33 AED (33333 fils)"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "6000.00",
+        "allowancesAed": "4000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "1"
+      },
+      "expected": {
+        "maternityFullPayFils": "33333",
+        "totalStatutoryPayFils": "33333"
+      }
+    },
+    {
+      "id": "ae-mat-07-postpartum-45d-unpaid",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(2)"
+      ],
+      "derivation": [
+        "60d maternity + 45d unpaid postpartum illness (mother/child) = 105 calendar days, pay 21,000.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "7000.00",
+        "allowancesAed": "5000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60",
+        "postpartumIllnessUnpaidDays": "45"
+      },
+      "expected": {
+        "postpartumUnpaidDaysOut": "45",
+        "maternityTotalCalendarDays": "105",
+        "totalStatutoryPayFils": "2100000"
+      }
+    },
+    {
+      "id": "ae-mat-08-sick-newborn-120d",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(1)",
+        "AE-FDL33-2021-Art30(4)"
+      ],
+      "derivation": [
+        "18,000/mo: 60d std (31,500) + 30d paid newborn (18,000) + 30d unpaid newborn = 120d, 49,500.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "11000.00",
+        "allowancesAed": "7000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60",
+        "hasSickOrDisabledNewborn": "yes",
+        "sickChildPaidDays": "30",
+        "sickChildUnpaidDays": "30"
+      },
+      "expected": {
+        "sickChildPaidDaysOut": "30",
+        "sickChildPaidFils": "1800000",
+        "sickChildUnpaidDaysOut": "30",
+        "maternityTotalCalendarDays": "120",
+        "totalStatutoryPayFils": "4950000"
+      }
+    },
+    {
+      "id": "ae-mat-09-sick-newborn-15d-paid",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(4)"
+      ],
+      "derivation": [
+        "12,000/mo: 60d std (21,000) + 15d paid newborn (6,000) = 75d, 27,000.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "8000.00",
+        "allowancesAed": "4000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60",
+        "hasSickOrDisabledNewborn": "yes",
+        "sickChildPaidDays": "15",
+        "sickChildUnpaidDays": "0"
+      },
+      "expected": {
+        "sickChildPaidFils": "600000",
+        "maternityTotalCalendarDays": "75",
+        "totalStatutoryPayFils": "2700000"
+      }
+    },
+    {
+      "id": "ae-mat-10-postpartum-plus-mother-parental",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(2)",
+        "AE-FDL33-2021-Art30(6)",
+        "AE-FDL33-2021-Art32(1)(b)"
+      ],
+      "derivation": [
+        "12,000/mo: 60d mat (21,000) + 45d unpaid + 5d parental wage equiv (2,000) = 23,000.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "7200.00",
+        "allowancesAed": "4800.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60",
+        "postpartumIllnessUnpaidDays": "45",
+        "parentalWorkingDays": "5"
+      },
+      "expected": {
+        "maternityTotalPayFils": "2100000",
+        "parentalWageEquivalentFils": "200000",
+        "totalStatutoryPayFils": "2300000"
+      }
+    },
+    {
+      "id": "ae-mat-11-newborn-plus-mother-parental",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(4)",
+        "AE-FDL33-2021-Art32(1)(b)"
+      ],
+      "derivation": [
+        "15,000/mo: 60d (26,250) + 30d paid newborn (15,000) + 30d unpaid + 5d parental (2,500) = 43,750.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60",
+        "hasSickOrDisabledNewborn": "yes",
+        "sickChildPaidDays": "30",
+        "sickChildUnpaidDays": "30",
+        "parentalWorkingDays": "5"
+      },
+      "expected": {
+        "maternityTotalPayFils": "4125000",
+        "parentalWageEquivalentFils": "250000",
+        "totalStatutoryPayFils": "4375000",
+        "maternityTotalCalendarDays": "120"
+      }
+    },
+    {
+      "id": "ae-mat-12-stillbirth-6m-eligible",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(3)"
+      ],
+      "derivation": [
+        "Delivery at exactly 6 months -> eligible for full 60d maternity = 26,250.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "pregnancyMonths": "6",
+        "maternityDays": "60"
+      },
+      "expected": {
+        "maternityEligible": true,
+        "totalStatutoryPayFils": "2625000"
+      }
+    },
+    {
+      "id": "ae-mat-13-miscarriage-5m-ineligible",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(3)"
+      ],
+      "derivation": [
+        "Delivery at 5 months (< 6) -> ineligible for statutory maternity leave = 0.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "pregnancyMonths": "5",
+        "maternityDays": "0"
+      },
+      "expected": {
+        "maternityEligible": false,
+        "totalStatutoryPayFils": "0"
+      }
+    },
+    {
+      "id": "ae-mat-14-allowances-only-full-wage",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art1"
+      ],
+      "derivation": [
+        "Art. 1 Full Wage = Basic (0) + Allowances (15,000) = 15,000 -> 60d maternity = 26,250.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "0.00",
+        "allowancesAed": "15000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60"
+      },
+      "expected": {
+        "monthlyFullWageFils": "1500000",
+        "totalStatutoryPayFils": "2625000"
+      }
+    },
+    {
+      "id": "ae-par-15-father-5d-10000-half-up",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art32(1)(b)",
+        "AE-CR1-2022-Art21(4)"
+      ],
+      "derivation": [
+        "10,000 * 5 / 30 = 1,666.6666... -> 1,666.67 AED (166667 fils) wage equivalent"
+      ],
+      "input": {
+        "leaveMode": "parental",
+        "basicWageAed": "6000.00",
+        "allowancesAed": "4000.00",
+        "parentalWorkingDays": "5"
+      },
+      "expected": {
+        "parentalWorkingDaysOut": "5",
+        "parentalWageEquivalentFils": "166667",
+        "totalStatutoryPayFils": "166667"
+      }
+    },
+    {
+      "id": "ae-par-16-father-5d-15000",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art32(1)(b)"
+      ],
+      "derivation": [
+        "15,000 * 5 / 30 = 2,500.00 AED wage equivalent"
+      ],
+      "input": {
+        "leaveMode": "parental",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "parentalWorkingDays": "5"
+      },
+      "expected": {
+        "parentalWageEquivalentFils": "250000",
+        "totalStatutoryPayFils": "250000"
+      }
+    },
+    {
+      "id": "ae-par-17-intermittent-1d-9000",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art32(1)(b)"
+      ],
+      "derivation": [
+        "1 intermittent parental working day at 9,000/mo = 300.00 AED"
+      ],
+      "input": {
+        "leaveMode": "parental",
+        "basicWageAed": "5400.00",
+        "allowancesAed": "3600.00",
+        "parentalWorkingDays": "1"
+      },
+      "expected": {
+        "parentalWorkingDaysOut": "1",
+        "totalStatutoryPayFils": "30000"
+      }
+    },
+    {
+      "id": "ae-par-18-intermittent-3d-10000",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art32(1)(b)"
+      ],
+      "derivation": [
+        "3 parental working days at 10,000/mo = 1,000.00 AED exact"
+      ],
+      "input": {
+        "leaveMode": "parental",
+        "basicWageAed": "6000.00",
+        "allowancesAed": "4000.00",
+        "parentalWorkingDays": "3"
+      },
+      "expected": {
+        "parentalWorkingDaysOut": "3",
+        "totalStatutoryPayFils": "100000"
+      }
+    },
+    {
+      "id": "ae-sick-19-15d-full-tier",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "First 15 sick days @ 100% at 15,000/mo = 7,500.00 AED; remaining 0/30/45"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "15"
+      },
+      "expected": {
+        "sickFullDays": "15",
+        "sickHalfDays": "0",
+        "sickUnpaidDays": "0",
+        "sickTotalPayFils": "750000",
+        "totalStatutoryPayFils": "750000",
+        "sickRemFullDays": "0",
+        "sickRemHalfDays": "30",
+        "sickRemUnpaidDays": "45"
+      }
+    },
+    {
+      "id": "ae-sick-20-16d-half-tier-entry",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "Day 16 enters 50% tier: 7,500 + 250 = 7,750.00 AED"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "16"
+      },
+      "expected": {
+        "sickFullDays": "15",
+        "sickHalfDays": "1",
+        "sickHalfPayFils": "25000",
+        "totalStatutoryPayFils": "775000",
+        "sickRemHalfDays": "29"
+      }
+    },
+    {
+      "id": "ae-sick-21-45d-all-paid-exhausted",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "15d@100% (7,500) + 30d@50% (7,500) = 15,000.00 AED; 45 unpaid remain"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "45"
+      },
+      "expected": {
+        "sickFullDays": "15",
+        "sickHalfDays": "30",
+        "sickUnpaidDays": "0",
+        "totalStatutoryPayFils": "1500000",
+        "sickRemFullDays": "0",
+        "sickRemHalfDays": "0",
+        "sickRemUnpaidDays": "45"
+      }
+    },
+    {
+      "id": "ae-sick-22-60d-all-3-tiers",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "15d full (7,500) + 30d half (7,500) + 15d unpaid (0) = 15,000.00 AED; 30 unpaid remain"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "60"
+      },
+      "expected": {
+        "sickFullDays": "15",
+        "sickHalfDays": "30",
+        "sickUnpaidDays": "15",
+        "totalStatutoryPayFils": "1500000",
+        "sickRemUnpaidDays": "30"
+      }
+    },
+    {
+      "id": "ae-sick-23-90d-annual-cap",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "Full 90d annual cap at 12,000/mo -> 15d (6,000) + 30d (6,000) + 45d (0) = 12,000.00 AED; 0/0/0 remain"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "7200.00",
+        "allowancesAed": "4800.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "90"
+      },
+      "expected": {
+        "sickFullDays": "15",
+        "sickHalfDays": "30",
+        "sickUnpaidDays": "45",
+        "totalStatutoryPayFils": "1200000",
+        "sickRemFullDays": "0",
+        "sickRemHalfDays": "0",
+        "sickRemUnpaidDays": "0"
+      }
+    },
+    {
+      "id": "ae-sick-24-incremental-prior10-req20",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "official-example",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "9,000/mo, prior 10 + new 20 -> 5d full (1,500) + 15d half (2,250) = 3,750.00 AED; rem 0/15/45"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "5400.00",
+        "allowancesAed": "3600.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "10",
+        "requestedSickDays": "20"
+      },
+      "expected": {
+        "sickFullDays": "5",
+        "sickHalfDays": "15",
+        "sickUnpaidDays": "0",
+        "sickFullPayFils": "150000",
+        "sickHalfPayFils": "225000",
+        "totalStatutoryPayFils": "375000",
+        "sickRemFullDays": "0",
+        "sickRemHalfDays": "15",
+        "sickRemUnpaidDays": "45"
+      }
+    },
+    {
+      "id": "ae-sick-25-incremental-prior44-req2-unpaid-cross",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "12,000/mo, prior 44 + req 2 crosses unpaid boundary -> 1d half (200.00) + 1d unpaid (0) = 200.00 AED"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "7200.00",
+        "allowancesAed": "4800.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "44",
+        "requestedSickDays": "2"
+      },
+      "expected": {
+        "sickFullDays": "0",
+        "sickHalfDays": "1",
+        "sickUnpaidDays": "1",
+        "totalStatutoryPayFils": "20000",
+        "sickRemUnpaidDays": "44"
+      }
+    },
+    {
+      "id": "ae-sick-26-incremental-prior89-req1-cap",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)"
+      ],
+      "derivation": [
+        "prior 89 + req 1 hits 90d cap -> 1d unpaid, 0.00 AED, 0/0/0 remain"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "89",
+        "requestedSickDays": "1"
+      },
+      "expected": {
+        "sickFullDays": "0",
+        "sickHalfDays": "0",
+        "sickUnpaidDays": "1",
+        "totalStatutoryPayFils": "0",
+        "sickRemUnpaidDays": "0"
+      }
+    },
+    {
+      "id": "ae-sick-27-probation-0-paid",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(2)"
+      ],
+      "derivation": [
+        "Probation period -> 0 paid sick days, 10 unpaid days, 0.00 AED"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "in_probation",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "10"
+      },
+      "expected": {
+        "sickPaidEligible": false,
+        "sickFullDays": "0",
+        "sickHalfDays": "0",
+        "sickUnpaidDays": "10",
+        "totalStatutoryPayFils": "0"
+      }
+    },
+    {
+      "id": "ae-sick-28-misconduct-0-paid",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(4)",
+        "AE-CR1-2022-Art20(1)"
+      ],
+      "derivation": [
+        "Misconduct/safety violation -> 0 paid sick days, 15 unpaid, 0.00 AED"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "9000.00",
+        "allowancesAed": "6000.00",
+        "probationStatus": "completed",
+        "misconductStatus": "misconduct_or_safety",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "15"
+      },
+      "expected": {
+        "sickPaidEligible": false,
+        "sickFullDays": "0",
+        "sickHalfDays": "0",
+        "sickUnpaidDays": "15",
+        "totalStatutoryPayFils": "0"
+      }
+    },
+    {
+      "id": "ae-sick-29-half-up-rounding-7000-22d",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)",
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "7,000/mo, 22d -> 15d full (3,500.00) + 7d half (816.6666... -> 816.67) = 4,316.67 AED"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "4200.00",
+        "allowancesAed": "2800.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "22"
+      },
+      "expected": {
+        "sickFullPayFils": "350000",
+        "sickHalfPayFils": "81667",
+        "totalStatutoryPayFils": "431667"
+      }
+    },
+    {
+      "id": "ae-sick-30-exact-half-fil-700001-15d",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art31(3)",
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "Exact half-fil tie-break: 7,000.01 * 15 / 30 = 3,500.005 -> HALF_UP 3,500.01 AED (350001 fils)"
+      ],
+      "input": {
+        "leaveMode": "sick",
+        "basicWageAed": "7000.01",
+        "allowancesAed": "0.00",
+        "probationStatus": "completed",
+        "misconductStatus": "none",
+        "priorSickDaysUsed": "0",
+        "requestedSickDays": "15"
+      },
+      "expected": {
+        "sickFullPayFils": "350001",
+        "totalStatutoryPayFils": "350001"
+      }
+    },
+    {
+      "id": "ae-mat-31-exact-half-fil-maternity-47d",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(1)",
+        "AE-FDL33-2021-Art67"
+      ],
+      "derivation": [
+        "1,000.01*45/30 = 1,500.015 -> 1,500.02; 1,000.01*2/60 = 33.3336 -> 33.33; total = 1,533.35 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "1000.01",
+        "allowancesAed": "0.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "47"
+      },
+      "expected": {
+        "maternityFullPayFils": "150002",
+        "maternityHalfPayFils": "3333",
+        "totalStatutoryPayFils": "153335"
+      }
+    },
+    {
+      "id": "ae-mat-32-high-income-100000-60d",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "ae-mohre-leave-2026",
+      "evaluationDate": "2026-06-15",
+      "kind": "boundary",
+      "sourceRefs": [
+        "AE-FDL33-2021-Art30(1)"
+      ],
+      "derivation": [
+        "No statutory salary cap: 100,000/mo -> 45d (150,000) + 15d (25,000) = 175,000.00 AED"
+      ],
+      "input": {
+        "leaveMode": "maternity",
+        "basicWageAed": "60000.00",
+        "allowancesAed": "40000.00",
+        "pregnancyMonths": "9",
+        "maternityDays": "60"
+      },
+      "expected": {
+        "maternityFullPayFils": "15000000",
+        "maternityHalfPayFils": "2500000",
+        "totalStatutoryPayFils": "17500000"
+      }
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "9,000.00",
+        null
+      ],
+      "min": "0",
+      "max": "500000000",
+      "basis": "AE-MOHRE-AMOUNT: Strict AED fils parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)"
+    },
+    "fields": {
+      "basicWageField": {
+        "field": "basicWageAed",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "9000.00",
+          2625000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "abc",
+            null
+          ],
+          [
+            "9,000.00",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ]
+        ],
+        "basis": "Art. 1: Monthly Basic Wage accepts 0.00..5,000,000.00 AED"
+      },
+      "allowancesField": {
+        "field": "allowancesAed",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "6000.00",
+          2625000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-50.00",
+            null
+          ],
+          [
+            "5000000.01",
+            null
+          ]
+        ],
+        "basis": "Art. 1: Monthly Contractual Allowances accepts 0.00..5,000,000.00 AED"
+      },
+      "zeroFullWageGuard": {
+        "field": "basicWageAed",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "basicWageAed": "9000.00",
+            "allowancesAed": "6000.00"
+          },
+          2625000
+        ],
+        "cases": [
+          [
+            {
+              "basicWageAed": "0.00",
+              "allowancesAed": "0.00"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 1: Monthly Full Wage (Basic + Allowances) must be strictly > 0.00 AED"
+      },
+      "maternityDaysField": {
+        "field": "maternityDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          "60",
+          2625000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "61",
+            null
+          ],
+          [
+            "45.5",
+            null
+          ]
+        ],
+        "basis": "Art. 30(1): Standard maternity leave accepts integer 0..60 calendar days"
+      },
+      "postpartumDaysField": {
+        "field": "postpartumIllnessUnpaidDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "maternityDays": "60",
+            "postpartumIllnessUnpaidDays": "45"
+          },
+          2625000
+        ],
+        "cases": [
+          [
+            "-1",
+            null
+          ],
+          [
+            "46",
+            null
+          ],
+          [
+            {
+              "maternityDays": "45",
+              "postpartumIllnessUnpaidDays": "10"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 30(2): Postpartum illness unpaid extension accepts 0..45 days only after 60d maternity"
+      },
+      "sickChildExtensionGuard": {
+        "field": "sickChildPaidDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "hasSickOrDisabledNewborn": "yes",
+            "maternityDays": "60",
+            "sickChildPaidDays": "30",
+            "sickChildUnpaidDays": "0"
+          },
+          4125000
+        ],
+        "cases": [
+          [
+            {
+              "hasSickOrDisabledNewborn": "no",
+              "maternityDays": "60",
+              "sickChildPaidDays": "10",
+              "sickChildUnpaidDays": "0"
+            },
+            null
+          ],
+          [
+            {
+              "hasSickOrDisabledNewborn": "yes",
+              "maternityDays": "45",
+              "sickChildPaidDays": "10",
+              "sickChildUnpaidDays": "0"
+            },
+            null
+          ],
+          [
+            {
+              "hasSickOrDisabledNewborn": "yes",
+              "maternityDays": "60",
+              "sickChildPaidDays": "31",
+              "sickChildUnpaidDays": "0"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 30(4): Sick/disabled newborn paid extension accepts 0..30 days only with medical flag & 60d maternity"
+      },
+      "sickChildUnpaidGuard": {
+        "field": "sickChildUnpaidDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "hasSickOrDisabledNewborn": "yes",
+            "maternityDays": "60",
+            "sickChildPaidDays": "30",
+            "sickChildUnpaidDays": "30"
+          },
+          4125000
+        ],
+        "cases": [
+          [
+            {
+              "hasSickOrDisabledNewborn": "yes",
+              "maternityDays": "60",
+              "sickChildPaidDays": "29",
+              "sickChildUnpaidDays": "1"
+            },
+            null
+          ],
+          [
+            {
+              "hasSickOrDisabledNewborn": "yes",
+              "maternityDays": "60",
+              "sickChildPaidDays": "30",
+              "sickChildUnpaidDays": "31"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 30(4): Sick/disabled newborn unpaid extension accepts 0..30 days only after full 30d paid extension"
+      },
+      "parentalDaysField": {
+        "field": "parentalWorkingDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "leaveMode": "parental",
+            "parentalWorkingDays": "5"
+          },
+          250000
+        ],
+        "cases": [
+          [
+            {
+              "leaveMode": "parental",
+              "parentalWorkingDays": "-1"
+            },
+            null
+          ],
+          [
+            {
+              "leaveMode": "parental",
+              "parentalWorkingDays": "6"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 32(1)(b): Parental leave accepts integer 0..5 working days"
+      },
+      "sickCapField": {
+        "field": "requestedSickDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "valid": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "10",
+            "requestedSickDays": "20"
+          },
+          625000
+        ],
+        "cases": [
+          [
+            {
+              "leaveMode": "sick",
+              "priorSickDaysUsed": "45",
+              "requestedSickDays": "46"
+            },
+            null
+          ],
+          [
+            {
+              "leaveMode": "sick",
+              "priorSickDaysUsed": "0",
+              "requestedSickDays": "91"
+            },
+            null
+          ]
+        ],
+        "basis": "Art. 31(3): Prior + requested sick days strictly capped at 90 calendar days in applicable year"
+      }
+    },
+    "boundaries": {
+      "maternity45To46Cliff": {
+        "field": "maternityDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          "44",
+          2200000
+        ],
+        "at": [
+          "45",
+          2250000
+        ],
+        "after": [
+          "46",
+          2275000
+        ],
+        "basis": "Art. 30(1): Day 45 @ 100% -> Day 46 enters 50% half-pay tier"
+      },
+      "pregnancy6MonthCliff": {
+        "field": "pregnancyMonths",
+        "outputId": "maternityEligible",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "leaveMode": "maternity",
+            "pregnancyMonths": "5",
+            "maternityDays": "0"
+          },
+          false
+        ],
+        "at": [
+          {
+            "leaveMode": "maternity",
+            "pregnancyMonths": "6",
+            "maternityDays": "60"
+          },
+          true
+        ],
+        "after": [
+          {
+            "leaveMode": "maternity",
+            "pregnancyMonths": "7",
+            "maternityDays": "60"
+          },
+          true
+        ],
+        "basis": "Art. 30(3): 5 months ineligible -> 6 months eligible for full 60d maternity leave"
+      },
+      "sick15To16Cliff": {
+        "field": "requestedSickDays",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "0",
+            "requestedSickDays": "14"
+          },
+          700000
+        ],
+        "at": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "0",
+            "requestedSickDays": "15"
+          },
+          750000
+        ],
+        "after": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "0",
+            "requestedSickDays": "16"
+          },
+          775000
+        ],
+        "basis": "Art. 31(3): Day 15 @ 100% -> Day 16 enters 50% half-pay tier"
+      },
+      "sick45To46UnpaidCliff": {
+        "field": "requestedSickDays",
+        "outputId": "sickUnpaidDays",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "0",
+            "requestedSickDays": "44"
+          },
+          0
+        ],
+        "at": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "0",
+            "requestedSickDays": "45"
+          },
+          0
+        ],
+        "after": [
+          {
+            "leaveMode": "sick",
+            "priorSickDaysUsed": "0",
+            "requestedSickDays": "46"
+          },
+          1
+        ],
+        "basis": "Art. 31(3): Day 45 @ 50% -> Day 46 enters 0% unpaid tier"
+      },
+      "probationGateCliff": {
+        "field": "probationStatus",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "leaveMode": "sick",
+            "probationStatus": "in_probation",
+            "requestedSickDays": "10"
+          },
+          0
+        ],
+        "at": [
+          {
+            "leaveMode": "sick",
+            "probationStatus": "completed",
+            "requestedSickDays": "10"
+          },
+          500000
+        ],
+        "after": [
+          {
+            "leaveMode": "sick",
+            "probationStatus": "completed",
+            "requestedSickDays": "15"
+          },
+          750000
+        ],
+        "basis": "Art. 31(2): In probation (0 paid) -> Completed probation (full tiered sick pay)"
+      },
+      "halfFilRoundingCliff": {
+        "field": "basicWageAed",
+        "outputId": "totalStatutoryPayFils",
+        "evaluationDate": "2026-06-15",
+        "before": [
+          {
+            "leaveMode": "sick",
+            "basicWageAed": "7000.00",
+            "allowancesAed": "0.00",
+            "requestedSickDays": "15"
+          },
+          350000
+        ],
+        "at": [
+          {
+            "leaveMode": "sick",
+            "basicWageAed": "7000.01",
+            "allowancesAed": "0.00",
+            "requestedSickDays": "15"
+          },
+          350001
+        ],
+        "after": [
+          {
+            "leaveMode": "sick",
+            "basicWageAed": "7000.02",
+            "allowancesAed": "0.00",
+            "requestedSickDays": "15"
+          },
+          350001
+        ],
+        "basis": "Model convention HALF_UP: 7000.00*15/30=3500.00 -> 7000.01*15/30=3500.005 rounds UP to 3500.01"
+      }
+    }
+  }
+}

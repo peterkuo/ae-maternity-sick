@@ -1,0 +1,104 @@
+{
+  "version": "1.1.0",
+  "sourceVersion": "calculator-kit-1.1.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/guardrails.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AE-MOHRE-AMOUNT: Strict AED fils parser (2 decimals, ungrouped, unsigned, 0..5,000,000.00)",
+      "regional": true
+    },
+    "basicWageField": {
+      "kind": "field",
+      "basis": "Art. 1: Monthly Basic Wage accepts 0.00..5,000,000.00 AED",
+      "regional": true
+    },
+    "allowancesField": {
+      "kind": "field",
+      "basis": "Art. 1: Monthly Contractual Allowances accepts 0.00..5,000,000.00 AED",
+      "regional": true
+    },
+    "zeroFullWageGuard": {
+      "kind": "field",
+      "basis": "Art. 1: Monthly Full Wage (Basic + Allowances) must be strictly > 0.00 AED",
+      "regional": true
+    },
+    "maternityDaysField": {
+      "kind": "field",
+      "basis": "Art. 30(1): Standard maternity leave accepts integer 0..60 calendar days",
+      "regional": true
+    },
+    "postpartumDaysField": {
+      "kind": "field",
+      "basis": "Art. 30(2): Postpartum illness unpaid extension accepts 0..45 days only after 60d maternity",
+      "regional": true
+    },
+    "sickChildExtensionGuard": {
+      "kind": "field",
+      "basis": "Art. 30(4): Sick/disabled newborn paid extension accepts 0..30 days only with medical flag & 60d maternity",
+      "regional": true
+    },
+    "sickChildUnpaidGuard": {
+      "kind": "field",
+      "basis": "Art. 30(4): Sick/disabled newborn unpaid extension accepts 0..30 days only after full 30d paid extension",
+      "regional": true
+    },
+    "parentalDaysField": {
+      "kind": "field",
+      "basis": "Art. 32(1)(b): Parental leave accepts integer 0..5 working days",
+      "regional": true
+    },
+    "sickCapField": {
+      "kind": "field",
+      "basis": "Art. 31(3): Prior + requested sick days strictly capped at 90 calendar days in applicable year",
+      "regional": true
+    },
+    "maternity45To46Cliff": {
+      "kind": "boundary",
+      "basis": "Art. 30(1): Day 45 @ 100% -> Day 46 enters 50% half-pay tier",
+      "regional": true
+    },
+    "pregnancy6MonthCliff": {
+      "kind": "boundary",
+      "basis": "Art. 30(3): 5 months ineligible -> 6 months eligible for full 60d maternity leave",
+      "regional": true
+    },
+    "sick15To16Cliff": {
+      "kind": "boundary",
+      "basis": "Art. 31(3): Day 15 @ 100% -> Day 16 enters 50% half-pay tier",
+      "regional": true
+    },
+    "sick45To46UnpaidCliff": {
+      "kind": "boundary",
+      "basis": "Art. 31(3): Day 45 @ 50% -> Day 46 enters 0% unpaid tier",
+      "regional": true
+    },
+    "probationGateCliff": {
+      "kind": "boundary",
+      "basis": "Art. 31(2): In probation (0 paid) -> Completed probation (full tiered sick pay)",
+      "regional": true
+    },
+    "halfFilRoundingCliff": {
+      "kind": "boundary",
+      "basis": "Model convention HALF_UP: 7000.00*15/30=3500.00 -> 7000.01*15/30=3500.005 rounds UP to 3500.01",
+      "regional": true
+    }
+  }
+}
