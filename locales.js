@@ -142,7 +142,8 @@ const messages = {
     dynSickProbNotice: 'Art. 31(2): Employees in probation are not entitled to paid sick leave (0 paid days); employer may grant unpaid sick leave with a medical report.',
     dynSickMiscNotice: 'Art. 31(4) & CR 1/2022 Art. 20(1)(a)–(b): No paid sick leave where illness results from misconduct (official competent-authority report) or violation of safety instructions made known to the worker.',
     dynSickRemNotice: 'Art. 31(3) remaining in applicable sick-leave year: {full}d @ 100% · {half}d @ 50% · {unpaid}d unpaid.',
-    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart."
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    shareApp: "Share this app"
   },
   'ar-AE': {
     appTitle: 'حاسبة إجازة الوضع والأبوة والمرضية في الإمارات',
@@ -285,7 +286,8 @@ const messages = {
     dynSickProbNotice: 'المادة 31(2): لا يستحق العامل إجازة مرضية مدفوعة أثناء فترة التجربة (0 أيام مدفوعة)؛ ويجوز منحها بدون أجر بتقرير طبي.',
     dynSickMiscNotice: 'المادة 31(4) والقرار 1/2022 المادة 20(1)(أ)–(ب): لا يستحق أجر الإجازة المرضية إذا نتج المرض عن سوء سلوك (بتقرير جهة مختصة) أو مخالفة تعليمات السلامة المبلغة للعامل.',
     dynSickRemNotice: 'المادة 31(3) الرصيد المتبقي في السنة المرضية: {full} يوم 100% · {half} يوم 50% · {unpaid} يوم بدون أجر.',
-    author: "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا."
+    author: "يُشبه نطق TaiOne اسم تايوان. إذا أعجبتك هذه الأدوات الصغيرة، فأتمنى أن تحبّ تايوان أكثر قليلًا أيضًا.",
+    shareApp: "شارك هذا التطبيق"
   }
 };
 
